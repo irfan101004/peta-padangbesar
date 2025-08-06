@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta OSM Padang Besar</title>
+    <!-- CSS Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <style>
+        #map {
+            height: 500px; /* Boleh ubah mengikut keperluan */
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h2>Peta OpenStreetMap - Padang Besar</h2>
+    <div id="map"></div>
+
+    <!-- JS Leaflet -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        // Inisialisasi peta di Padang Besar
+        var map = L.map('map').setView([6.662622,100.3216651], 14);
+
+        // Tambah lapisan OSM
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Tambah marker di Padang Besar
+        L.marker([6.6643, 100.3164]).addTo(map)
+            .bindPopup("<b>Padang Besar</b><br>Perlis, Malaysia.")
+            .openPopup();
+    </script>
+</body>
+</html>
